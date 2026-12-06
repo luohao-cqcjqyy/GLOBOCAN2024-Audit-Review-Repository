@@ -1,0 +1,54 @@
+====================================================================================================
+REVISION 3 GENUINE REANALYSIS  (all from official-data CSVs)
+====================================================================================================
+
+[A] MELANOMA-NASA UVI: latitude adjustment (R1-10)
+  uvi_only         n=161 beta=-1.9083 SE=0.1756 95%CI -2.2526..-1.5641 p=1.67e-27
+  uvi_hdi          n=161 beta=-1.4264 SE=0.1965 95%CI -1.8116..-1.0412 p=3.93e-13
+  uvi_hdi_abslat   n=161 beta=-1.3020 SE=0.2666 95%CI -1.8244..-0.7796 p=1.04e-06
+  uvi_abslat       n=161 beta=-1.2681 SE=0.2905 95%CI -1.8374..-0.6987 p=1.27e-05
+  attenuation of UVI beta after |latitude|: -8.7%
+  |latitude| beta=+0.00767 p=0.306; HDI beta=+3.0407 p=4.99e-06
+  Spearman(|lat|,UVI)=-0.702 p=3.18e-25
+
+[B] MESOTHELIOMA ZERO-ASIR SELECTION (R1-5)
+  logistic P(ASIR>0): gbd_asbestos_sev OR=1.2488 95%CI 0.9703..1.6072 p=0.0843 n=174
+  logistic P(ASIR>0): hdi_value OR=205.5061 95%CI 8.9371..4725.5713 p=0.000871 n=174
+  beta with 52 zeros at ASIR=0.01: b=+0.1634 SE=0.0214 p=2.29e-14 n=174
+  zeros/HDI: Low HDI=15/33, Medium HDI=20/38, High HDI=8/43, Very High HDI=4/62
+
+[C] NASOPHARYNX-SMOKING: crude vs adjusted beta bootstrap (R3-7)
+  crude   beta=+0.01576 SE=0.00877 p=0.07218 n=139
+  adjusted beta=+0.02454 SE=0.00931 p=0.008412 n=139
+  bootstrap Delta(beta_adj-crude), B=5000: mean=+0.00860 95%CI +0.00059..+0.01705 P(delta<=0)=0.0196
+  Spearman(HDI,smoking)=+0.458
+
+[D] KAPOSI-HIV: size-invariant tail rule, joint leverage, equivalence (C3/R1-4/R3-5)
+  Low HDI        n=32 10% removes 3 (9.4%); rho_full=+0.521 rho_top5=+0.443 rho_top10=+0.383 p=0.0404
+      DeltaFisherZ=+0.175 p_joint=0.5176; bootstrap rho10 95%CI +0.217..+0.760; TOST equivalence |rho|<0.20 p=0.8469
+  Medium HDI     n=31 10% removes 3 (9.7%); rho_full=+0.577 rho_top5=+0.522 rho_top10=+0.467 p=0.0122
+      DeltaFisherZ=+0.152 p_joint=0.5809; bootstrap rho10 95%CI +0.201..+0.838; TOST equivalence |rho|<0.20 p=0.9355
+  High HDI       n=34 10% removes 3 (8.8%); rho_full=+0.188 rho_top5=+0.020 rho_top10=+0.094 p=0.6138
+      DeltaFisherZ=+0.096 p_joint=0.7138; bootstrap rho10 95%CI -0.205..+0.548; TOST equivalence |rho|<0.20 p=0.2836
+  Very High HDI  n=45 10% removes 4 (8.9%); rho_full=+0.067 rho_top5=+0.181 rho_top10=+0.205 p=0.1996
+      DeltaFisherZ=-0.141 p_joint=0.5299; bootstrap rho10 95%CI -0.251..+0.401; TOST equivalence |rho|<0.20 p=0.5116
+  OLD rules: low top-5/32=15.6%; medium top-9/31=29.0% (NOT size-invariant)
+
+[E] GBD SEV SCALE AND PER-IQR / PER-SD BETA (R1-9)
+  SEV range 0.029..16.535; GBD SEV is on a 0-100 risk-weighted exposure-prevalence scale (percentage points); 0=theoretical minimum, 100=maximum
+  SEV IQR=2.4198 SD=3.8912; beta_per_IQR=0.3454 (0.2633..0.4276); beta_per_SD=0.5554 (0.4234..0.6876)
+
+[F] COMTRADE CONSTRUCT AND WINDOWS (C2/R3-9)
+  1995: reporters=77 positive=77
+  2000: reporters=93 positive=93
+  2010: reporters=85 positive=85
+  2022: reporters=61 positive=61
+  retrieved field net_weight_kg with flowCode=M only = GROSS IMPORTS; no X-flow subtraction
+
+[G] STRATUM-LEVEL MULTIPLICITY (R1-3)
+  gallbladder-diabetes 4 stratum p: 0.02149, 0.06809, 0.3316, 0.01326
+  BH q: 0.04298, 0.09078, 0.3316, 0.04298; Bonferroni threshold=0.01250; none survive BH or Bonferroni
+  16 stratum tests: BH-significant 7/16, min q=1.28e-19; Bonferroni 5/16
+
+[H] FIGURE 1 INPUTS
+  wrote 20 forest rows
